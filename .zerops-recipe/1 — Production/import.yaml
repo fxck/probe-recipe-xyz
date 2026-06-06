@@ -1,0 +1,15 @@
+#zeropsPreprocessor=on
+project:
+  name: probe-prod
+  envVariables:
+    APP_SECRET: <@generateRandomString(<32>)>
+services:
+  - hostname: app
+    type: nodejs@22
+    zeropsSetup: prod
+    buildFromGit: https://github.com/fxck/probe-recipe-xyz
+    enableSubdomainAccess: true
+  - hostname: db
+    type: postgresql@18
+    priority: 10
+    mode: NON_HA
